@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Toronto Perception Gap — 2020–2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="app">
+
+    <!-- ── Header ─────────────────────────────────────────── -->
+    <header>
+      <h1>The Toronto Perception Gap</h1>
+      <p class="subtitle">
+        How far does <em>actual temperature</em> diverge from what Toronto
+        <em>felt like</em> — via Humidex and Windchill — from 2020 to 2026?
+      </p>
+    </header>
+
+    <!-- ── Controls ───────────────────────────────────────── -->
+    <div id="controls">
+      <button id="toggle-btn" aria-pressed="true">
+        <span class="btn-icon">◉</span>
+        Hide Feels-Like Gap
+      </button>
+      <div id="legend">
+        <span class="legend-item cold">
+          <span class="swatch"></span> Windchill gap (feels colder)
+        </span>
+        <span class="legend-item hot">
+          <span class="swatch"></span> Humidex gap (feels hotter)
+        </span>
+        <span class="legend-item actual">
+          <span class="swatch line"></span> Actual avg. temperature
+        </span>
+      </div>
+    </div>
+
+    <!-- ── Focus Chart ─────────────────────────────────────── -->
+    <div id="focus-container">
+      <svg id="focus-chart" aria-label="Temperature perception gap time series"></svg>
+    </div>
+
+    <!-- ── Tooltip (absolutely positioned) ───────────────── -->
+    <div id="tooltip" role="tooltip" aria-hidden="true">
+      <div class="tt-date"></div>
+      <div class="tt-row">
+        <span class="tt-label">Actual</span>
+        <span class="tt-actual tt-value"></span>
+      </div>
+      <div class="tt-row">
+        <span class="tt-label">Feels Like</span>
+        <span class="tt-feels tt-value"></span>
+      </div>
+      <div class="tt-row tt-gap-row">
+        <span class="tt-label">Gap</span>
+        <span class="tt-gap tt-value"></span>
+      </div>
+    </div>
+
+    <!-- ── Context / Brush Chart ──────────────────────────── -->
+    <div id="context-container">
+      <p class="context-label">Drag to zoom · Double-click to reset</p>
+      <svg id="context-chart" aria-label="Brush timeline for date range selection"></svg>
+    </div>
+
+    <!-- ── Footer ─────────────────────────────────────────── -->
+    <footer>
+      Data: <a href="https://toronto.weatherstats.ca" target="_blank" rel="noopener">weatherstats.ca</a>
+      &nbsp;·&nbsp; CSC316 Assignment 3 &nbsp;·&nbsp; University of Toronto
+    </footer>
+
+  </div>
+
+  <!-- ── CDN Libraries ──────────────────────────────────── -->
+  <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/d3-svg-annotation@2.5.1/d3-annotation.min.js"></script>
+
+  <!-- ── Application Scripts ────────────────────────────── -->
+  <script src="js/main.js"></script>
+  <script src="js/chart.js"></script>
+  <script src="js/annotations.js"></script>
+</body>
+</html>

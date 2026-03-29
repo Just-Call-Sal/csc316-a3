@@ -1,0 +1,367 @@
+/* ── Reset & Base ─────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:          #0f1117;
+  --surface:     #181c27;
+  --border:      #2a2f45;
+  --text:        #e4e8f0;
+  --text-muted:  #7a82a0;
+  --cold:        #4287f5;
+  --cold-fill:   rgba(66, 135, 245, 0.30);
+  --cold-stroke: rgba(66, 135, 245, 0.90);
+  --hot:         #ff6432;
+  --hot-fill:    rgba(255, 100, 50, 0.30);
+  --hot-stroke:  rgba(255, 100, 50, 0.90);
+  --actual:      #a8b4d0;
+  --grid:        rgba(255, 255, 255, 0.05);
+  --axis:        rgba(255, 255, 255, 0.15);
+  --font:        "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --radius:      6px;
+}
+
+html, body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+/* ── App Layout ───────────────────────────────────────────── */
+#app {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* ── Header ───────────────────────────────────────────────── */
+header {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 1.25rem;
+}
+
+header h1 {
+  font-size: 1.75rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #fff;
+  line-height: 1.2;
+}
+
+header .subtitle {
+  margin-top: 0.4rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  max-width: 680px;
+}
+
+header .subtitle em {
+  font-style: normal;
+  color: var(--text);
+}
+
+/* ── Controls ─────────────────────────────────────────────── */
+#controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+#toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 0.82rem;
+  font-weight: 500;
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.18s, border-color 0.18s, color 0.18s;
+  white-space: nowrap;
+}
+
+#toggle-btn:hover {
+  background: #222840;
+  border-color: #444e70;
+}
+
+#toggle-btn.active {
+  background: rgba(66, 135, 245, 0.12);
+  border-color: var(--cold);
+  color: var(--cold);
+}
+
+#toggle-btn .btn-icon {
+  font-size: 0.75rem;
+  line-height: 1;
+}
+
+/* ── Legend ───────────────────────────────────────────────── */
+#legend {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.1rem;
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.legend-item .swatch {
+  display: inline-block;
+  width: 28px;
+  height: 10px;
+  border-radius: 2px;
+}
+
+.legend-item.cold  .swatch { background: var(--cold-fill);  border: 1.5px solid var(--cold-stroke); }
+.legend-item.hot   .swatch { background: var(--hot-fill);   border: 1.5px solid var(--hot-stroke); }
+
+.legend-item.actual .swatch {
+  background: none;
+  border: none;
+  position: relative;
+  height: 2px;
+  top: 0;
+  background: var(--actual);
+  border-radius: 1px;
+}
+
+/* ── Chart Containers ─────────────────────────────────────── */
+#focus-container,
+#context-container {
+  position: relative;
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: visible;
+}
+
+#focus-chart,
+#context-chart {
+  display: block;
+  width: 100%;
+}
+
+/* ── SVG Internals ────────────────────────────────────────── */
+.axis text {
+  fill: var(--text-muted);
+  font-family: var(--font);
+  font-size: 11px;
+}
+
+.axis line,
+.axis path {
+  stroke: var(--axis);
+}
+
+.axis--x .domain { display: none; }
+.axis--y .domain { display: none; }
+
+.grid line {
+  stroke: var(--grid);
+  stroke-dasharray: 3 4;
+}
+.grid path { stroke: none; }
+
+/* Actual temperature line */
+.line-actual {
+  fill: none;
+  stroke: var(--actual);
+  stroke-width: 1.5px;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+/* Feels-like line */
+.line-feels {
+  fill: none;
+  stroke-width: 1.4px;
+  stroke-dasharray: 4 3;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  opacity: 0.75;
+}
+.line-feels.cold { stroke: var(--cold-stroke); }
+.line-feels.hot  { stroke: var(--hot-stroke); }
+
+/* Gap areas */
+.area-cold {
+  fill: var(--cold-fill);
+  stroke: none;
+}
+.area-hot {
+  fill: var(--hot-fill);
+  stroke: none;
+}
+
+/* Border strokes along area top/bottom edges */
+.area-cold-stroke {
+  fill: none;
+  stroke: var(--cold-stroke);
+  stroke-width: 1.2px;
+  opacity: 0.6;
+}
+.area-hot-stroke {
+  fill: none;
+  stroke: var(--hot-stroke);
+  stroke-width: 1.2px;
+  opacity: 0.6;
+}
+
+/* Crosshair */
+.crosshair {
+  stroke: rgba(255, 255, 255, 0.35);
+  stroke-width: 1px;
+  stroke-dasharray: 3 4;
+  pointer-events: none;
+}
+
+/* Crosshair dot */
+.crosshair-dot {
+  r: 4;
+  stroke-width: 1.5px;
+}
+.crosshair-dot.cold { fill: var(--cold); stroke: #0f1117; }
+.crosshair-dot.hot  { fill: var(--hot);  stroke: #0f1117; }
+.crosshair-dot.none { fill: var(--actual); stroke: #0f1117; }
+
+/* ── Tooltip ──────────────────────────────────────────────── */
+#tooltip {
+  position: fixed;
+  pointer-events: none;
+  background: rgba(15, 17, 23, 0.94);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.65rem 0.85rem;
+  min-width: 170px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.55);
+  backdrop-filter: blur(6px);
+  font-size: 0.82rem;
+  z-index: 100;
+  opacity: 0;
+  transition: opacity 0.12s;
+  transform: translate(14px, -50%);
+}
+
+#tooltip.visible { opacity: 1; }
+
+.tt-date {
+  font-weight: 600;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.45rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.tt-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1.2rem;
+  padding: 0.12rem 0;
+}
+
+.tt-label {
+  color: var(--text-muted);
+  font-size: 0.78rem;
+}
+
+.tt-value {
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.tt-gap-row { margin-top: 0.3rem; border-top: 1px solid var(--border); padding-top: 0.35rem; }
+
+.tt-gap.cold { color: var(--cold); }
+.tt-gap.hot  { color: var(--hot); }
+.tt-gap.none { color: var(--text-muted); }
+
+/* ── Context / Brush Chart ────────────────────────────────── */
+.context-label {
+  position: absolute;
+  top: 6px;
+  right: 12px;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.brush .selection {
+  fill: rgba(255, 255, 255, 0.08);
+  stroke: rgba(255, 255, 255, 0.3);
+  stroke-width: 1px;
+}
+.brush .handle {
+  fill: rgba(255, 255, 255, 0.25);
+}
+.brush .overlay {
+  cursor: crosshair;
+}
+
+/* Annotation styles (d3-annotation) */
+.annotation-note-label,
+.annotation-note-title {
+  font-family: var(--font);
+  fill: var(--text);
+}
+.annotation-note-title {
+  font-weight: 600;
+  font-size: 11px;
+}
+.annotation-note-label {
+  font-size: 10px;
+  fill: var(--text-muted);
+}
+.annotation-connector {
+  stroke: rgba(66, 135, 245, 0.55);
+  fill: none;
+}
+.annotation-subject { stroke: var(--cold); }
+.annotation-note-bg {
+  fill: rgba(10, 14, 24, 0.72);
+  stroke: rgba(190, 205, 235, 0.32);
+  stroke-width: 1px;
+}
+
+/* ── Footer ───────────────────────────────────────────────── */
+footer {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-align: center;
+  padding-top: 0.5rem;
+}
+
+footer a {
+  color: var(--text-muted);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+footer a:hover { color: var(--text); }
+
+/* ── Responsive ───────────────────────────────────────────── */
+@media (max-width: 640px) {
+  header h1 { font-size: 1.3rem; }
+  #controls { flex-direction: column; align-items: flex-start; gap: 0.75rem; }
+}
